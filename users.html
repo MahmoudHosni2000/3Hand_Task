@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Users</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body class="h-full bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <!-- Navbar -->
+  <header class="border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-2 font-semibold">
+        <span class="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-indigo-600 text-white">A</span>
+        <span data-i18n="appName">App</span>
+        <span
+          class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 ml-2">
+          Pure HTML • Tailwind
+        </span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="./index.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-kbd="g h" data-i18n="home">Home</a>
+        <a href="./users.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-kbd="g u" data-i18n="users">Users</a>
+
+        <div class="mx-2 w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
+
+        <div class="inline-flex rounded-md shadow-xs" role="group">
+          <button id="lang-en"
+            class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-gray-900 rounded-s-lg hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+            data-i18n="langEn">EN</button>
+          <button id="lang-ar"
+            class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-gray-900 rounded-e-lg hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+            data-i18n="langAr">AR</button>
+        </div>
+        <button id="theme-toggle"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition bg-indigo-600 text-white hover:bg-indigo-700"
+          title="Toggle Theme" data-kbd="t">
+          <span class="theme-light" data-i18n="dark">Dark</span>
+          <span class="theme-dark hidden" data-i18n="light">Light</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Header + Actions -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-4 animate__animated animate__bounceInDown">
+      <h2 class="text-2xl font-semibold" data-i18n="usersTitle">Users</h2>
+      <div class="inline-flex rounded-md shadow-xs" role="group">
+        <button id="btn-add"
+          class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-gray-900 rounded-s-lg hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+          data-kbd="a" data-i18n="add">Add</button>
+        <button id="btn-edit"
+          class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-b border-gray-900 hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+          data-kbd="e" data-i18n="edit">Edit</button>
+        <button id="btn-delete"
+          class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-gray-900 hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+          data-kbd="del" data-i18n="delete">Delete</button>
+        <button id="btn-bulk"
+          class="px-4 py-2 text-sm font-medium text-gray-900 bg-transparent border border-gray-900 rounded-e-lg hover:bg-gray-900 hover:text-white focus:z-10 focus:ring-2 focus:ring-gray-500 focus:bg-gray-900 focus:text-white dark:border-white dark:text-white dark:hover:text-white dark:hover:bg-gray-700 dark:focus:bg-gray-700"
+          data-kbd="shift+del" data-i18n="bulkDelete">Bulk Delete</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto animate__animated animate__bounceInUp">
+      <table class="min-w-full border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <thead class="bg-slate-50 dark:bg-slate-800/50">
+          <tr>
+            <th class="px-3 py-2 ">
+              <input type="checkbox" id="check-all" class="w-4 h-4" />
+            </th>
+            <th class="px-3 py-2 " data-i18n="name">Name</th>
+            <th class="px-3 py-2 " data-i18n="email">Email</th>
+            <th class="px-3 py-2 " data-i18n="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody" class="divide-y divide-slate-200 dark:divide-slate-800">
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="px-3 py-2 text-center"><input type="checkbox" class="row-check w-4 h-4"
+                data-email="alice@example.com" /></td>
+            <td class="px-3 py-2 text-center">Alice</td>
+            <td class="px-3 py-2 text-center">alice@example.com</td>
+            <td class="px-3 py-2 flex gap-2 justify-evenly">
+              <button
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 btn-edit-row"
+                data-email="alice@example.com" data-name="Alice" title="Edit">
+                <i data-lucide="edit-3"></i>
+              </button>
+              <button
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 btn-delete-row"
+                data-email="alice@example.com" title="Delete">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="px-3 py-2 text-center"><input type="checkbox" class="row-check w-4 h-4"
+                data-email="bob@example.com" /></td>
+            <td class="px-3 py-2 text-center">Bob</td>
+            <td class="px-3 py-2 text-center">bob@example.com</td>
+            <td class="px-3 py-2 flex gap-2 justify-evenly">
+              <button
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 btn-edit-row"
+                data-email="bob@example.com" data-name="Bob" title="Edit">
+                <i data-lucide="edit-3"></i>
+              </button>
+              <button
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 btn-delete-row"
+                data-email="bob@example.com" title="Delete">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 py-6 border-t border-slate-200 dark:border-slate-800 text-sm">
+    <p class="opacity-70" data-i18n="footer">Made with Tailwind & vanilla JS.</p>
+    <p class="opacity-60 mt-1">Keyboard: <kbd class="px-1 border rounded">g</kbd>+<kbd
+        class="px-1 border rounded">h</kbd> Home,
+      <kbd class="px-1 border rounded">g</kbd>+<kbd class="px-1 border rounded">u</kbd> Users,
+      <kbd class="px-1 border rounded">t</kbd> Theme
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md p-6">
+      <h3 id="modal-title" class="text-lg font-semibold mb-4">Modal</h3>
+      <form id="modal-form" class="space-y-3">
+        <div>
+          <label class="block text-sm mb-1" data-i18n="name">Name</label>
+          <input id="f-name" type="text" class="w-full rounded-lg border px-3 py-2 dark:bg-slate-800" />
+        </div>
+        <div>
+          <label class="block text-sm mb-1" data-i18n="email">Email</label>
+          <input id="f-email" type="email" class="w-full rounded-lg border px-3 py-2 dark:bg-slate-800" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="modal-cancel"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+            data-i18n="cancel">Cancel</button>
+          <button type="submit" id="modal-save"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition bg-indigo-600 text-white hover:bg-indigo-700"
+            data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 hidden bg-slate-900 text-white px-4 py-2 rounded-lg shadow">Done
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    window.FE.initTheme();
+    window.FE.initLang();
+    window.FE.registerGlobalShortcuts({
+      onHome: () => location.href = './index.html',
+      onUsers: () => location.href = './users.html',
+    });
+    window.FE.initUsersPage();
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

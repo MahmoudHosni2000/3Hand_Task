@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body class="h-full bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <!-- Navbar -->
+  <header class="border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-2 font-semibold">
+        <img src="https://www.3hand.net/wp-content/uploads/2023/11/logoweb.png#34803"
+          class="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-indigo-600 text-white" alt="logoweb">
+        <span data-i18n="appName">3Hand</span>
+        <span
+          class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 ml-2">
+          Pure HTML • Tailwind
+        </span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="./index.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-kbd="g h" data-i18n="home">Home</a>
+        <a href="./users.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-kbd="g u" data-i18n="users">Users</a>
+
+        <div class="mx-2 w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
+
+        <button id="lang-en"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-i18n="langEn">EN</button>
+        <button id="lang-ar"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+          data-i18n="langAr">AR</button>
+
+        <button id="theme-toggle"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition bg-indigo-600 text-white hover:bg-indigo-700"
+          title="Toggle Theme" data-kbd="t">
+          <span class="theme-light" data-i18n="dark">Dark</span>
+          <span class="theme-dark hidden" data-i18n="light">Light</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <section class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl font-bold tracking-tight slide-bl animate__heartBeat" data-i18n="heroTitle">Welcome to the App
+      </h1>
+      <p class="mt-4 text-slate-600 dark:text-slate-300 animate__animated animate__heartBeat animate__delay-1s"
+        data-i18n="heroDesc">
+        A tiny demo to show templating-free front-end with Tailwind styling and vanilla JS interactivity.
+      </p>
+      <img src="https://www.3hand.net/wp-content/uploads/2024/11/logoHOME.png"
+        class="m-auto h-auto w-24 sm:w-32 md:w-40 lg:w-48 animate__animated animate__heartBeat animate__delay-2s" alt="" decoding="async"
+        srcset="https://www.3hand.net/wp-content/uploads/2024/11/logoHOME.png 500w, https://www.3hand.net/wp-content/uploads/2024/11/logoHOME-224x300.png 224w, https://www.3hand.net/wp-content/uploads/2024/11/logoHOME-56x75.png 56w, https://www.3hand.net/wp-content/uploads/2024/11/logoHOME-480x643.png 480w"
+        sizes="(max-width: 767px) 192px, 256px" />
+      <a href="./users.html"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition bg-indigo-600 text-white hover:bg-indigo-700 mt-6 animate__animated animate__lightSpeedInLeft animate__delay-2s"
+        data-i18n="getStarted">
+        Get Started
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 py-6 border-t border-slate-200 dark:border-slate-800 text-sm">
+    <p class="opacity-70" data-i18n="footer">Made with Tailwind & vanilla JS.</p>
+    <p class="opacity-60 mt-1">Keyboard: <kbd class="px-1 border rounded">g</kbd>+<kbd
+        class="px-1 border rounded">h</kbd> Home,
+      <kbd class="px-1 border rounded">g</kbd>+<kbd class="px-1 border rounded">u</kbd> Users,
+      <kbd class="px-1 border rounded">t</kbd> Theme</p>
+  </footer>
+
+  <!-- Toast (shared) -->
+  <div id="toast"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 hidden bg-slate-900 text-white px-4 py-2 rounded-lg shadow">Done
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    window.FE.initTheme();
+    window.FE.initLang();
+    window.FE.registerGlobalShortcuts({
+      onHome: () => location.href = './index.html',
+      onUsers: () => location.href = './users.html',
+    });
+  </script>
+</body>
+
+</html>
